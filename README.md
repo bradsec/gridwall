@@ -2,6 +2,10 @@
 
 Image grids and masonry walls in your browser. Gridwall resizes images and builds grid and masonry composites entirely client-side, static-hostable on GitHub Pages or Cloudflare Pages. No backend, no CDN. Images never leave the page.
 
+## Web app
+
+[Open Gridwall](https://bradsec.github.io/gridwall/)
+
 ## Features
 
 - Compose multiple images into downloadable grids or masonry layouts
@@ -20,83 +24,12 @@ Image grids and masonry walls in your browser. Gridwall resizes images and build
 
 ## Requirements
 
-- Node.js 18+ and npm
+- Node.js 18+ and npm for local development
 - Modern browser with OffscreenCanvas and createImageBitmap support (Chrome 79+, Firefox 82+, Safari 16.4+); browsers without Web Worker support fall back to the same pipeline running on the main thread
 
-## Installation and Development
+## Quick start
 
-Clone the repository and install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Open http://localhost:5173 in your browser. The dev server supports hot module reload.
-
-## Building for Production
-
-Build static assets to the `dist/` folder:
-
-```bash
-npm run build
-```
-
-This runs TypeScript type-checking followed by Vite bundling. The output is a set of static files ready to deploy.
-
-## Preview Built Output
-
-Test the built version locally before deployment:
-
-```bash
-npm run preview
-```
-
-This starts a preview server on http://localhost:4173 (does not auto-reload).
-
-## Testing
-
-Run the test suite:
-
-```bash
-npm test
-```
-
-Run tests in watch mode:
-
-```bash
-npm run test:watch
-```
-
-Tests use Vitest and cover layout math, resampling, smart-crop logic, grid/masonry composition, and determinism.
-
-## Deployment
-
-### GitHub Pages
-
-Deployment is automated. Pushing to `main` triggers
-`.github/workflows/deploy.yml`, which runs `npm ci && npm run build` and
-publishes `dist/` to GitHub Pages. The only manual step (once, for a fork) is
-Settings > Pages > set the source to "GitHub Actions".
-
-### Cloudflare Pages
-
-1. Push the repository to GitHub
-2. In Cloudflare Pages, connect to the repository and set:
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-3. Cloudflare Pages will run the build and deploy automatically on each push
-
-The app works from any subpath because `vite.config.ts` sets `base: "./"`, making all asset references relative.
-
-### Canonical URL
-
-SEO tags hardcode the production URL `https://bradsec.github.io/gridwall/`. If you deploy to a different domain or path, update it in `index.html` (canonical, `og:url`, `og:image`, `twitter:image`), `public/robots.txt` (Sitemap line), and `public/sitemap.xml` (`<loc>`).
+Open the [web app](https://bradsec.github.io/gridwall/) and drop four images onto the page. Choose **Square grid** and set **Columns** to 2. The preview shows a 2 × 2 grid. Select **Export** to download it.
 
 ## Compose Mode
 
@@ -139,6 +72,89 @@ The Compose mode in the UI creates grids or masonry layouts from multiple images
 - **Remove**: drop a single image
 - **Reset**: clear all images and restore default settings
 
+## Development
+
+### Installation and Development
+
+Clone the repository and install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173 in your browser. The dev server supports hot module reload.
+
+### Building for Production
+
+Build static assets to the `dist/` folder:
+
+```bash
+npm run build
+```
+
+This runs TypeScript type-checking followed by Vite bundling. The output is a set of static files ready to deploy.
+
+### Preview Built Output
+
+Test the built version locally before deployment:
+
+```bash
+npm run preview
+```
+
+This starts a preview server on http://localhost:4173 (does not auto-reload).
+
+### Testing
+
+Run the test suite:
+
+```bash
+npm test
+```
+
+Run tests in watch mode:
+
+```bash
+npm run test:watch
+```
+
+Tests use Vitest and cover layout math, resampling, smart-crop logic, grid/masonry composition, and determinism.
+
+### Deployment
+
+#### GitHub Pages
+
+Deployment is automated. Pushing to `main` triggers
+`.github/workflows/deploy.yml`, which runs `npm ci && npm run build` and
+publishes `dist/` to GitHub Pages. The only manual step (once, for a fork) is
+Settings > Pages > set the source to "GitHub Actions".
+
+#### Cloudflare Pages
+
+1. Push the repository to GitHub
+2. In Cloudflare Pages, connect to the repository and set:
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+3. Cloudflare Pages will run the build and deploy automatically on each push
+
+The app works from any subpath because `vite.config.ts` sets `base: "./"`, making all asset references relative.
+
+#### Canonical URL
+
+SEO tags hardcode the production URL `https://bradsec.github.io/gridwall/`. If you deploy to a different domain or path, update it in `index.html` (canonical, `og:url`, `og:image`, `twitter:image`), `public/robots.txt` (Sitemap line), and `public/sitemap.xml` (`<loc>`).
+
+## Support
+
+If you find this useful, please consider starring the repository. It helps others discover the project. You can also show your support for the development of this project through [Ko-fi](https://ko-fi.com/bradsec).
+
+[Report a problem on GitHub](https://github.com/bradsec/gridwall/issues).
+
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the [MIT License](LICENSE).
